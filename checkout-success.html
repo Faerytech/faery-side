@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download Your Print | Maddy's Art</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+          Maddy's Art
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery &amp; Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Commissions</a></li>
+          <li class="nav-tech-link"><a href="https://faerytech.net">Tech Side →</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===================== SUCCESS CONTENT ===================== -->
+    <section style="min-height: 70vh; display:flex; align-items:center; justify-content:center; padding: 4rem 1.5rem;">
+      <div style="max-width: 520px; width:100%; text-align:center;">
+
+        <!-- Loading state -->
+        <div id="stateLoading">
+          <p style="font-size: 2rem; margin-bottom: 1rem;">✦</p>
+          <h1 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.75rem;">
+            Getting your file ready...
+          </h1>
+          <p style="color: var(--text-mid);">Just a moment while we verify your payment.</p>
+        </div>
+
+        <!-- Success state -->
+        <div id="stateSuccess" style="display:none;">
+          <p style="font-size: 2.5rem; margin-bottom: 1rem;">🌻</p>
+          <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.75rem;">
+            Thank you so much!
+          </h1>
+          <p style="color: var(--text-mid); margin-bottom: 2rem;">
+            Your print is ready to download. The link is good for <strong>5 downloads</strong> — 
+            save it somewhere safe before closing this page.
+          </p>
+
+          <a id="downloadBtn" href="#" class="btn-sun" style="
+            display: inline-block;
+            font-size: 1rem;
+            padding: 0.85rem 2rem;
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+          ">
+            Download Your Print ↓
+          </a>
+
+          <p style="font-size: 0.82rem; color: var(--text-light);">
+            Having trouble? Email <a href="mailto:maddysart@faerytech.org">maddysart@faerytech.org</a> 
+            with your order confirmation and I'll sort it out.
+          </p>
+
+          <hr style="border:none; border-top:1px solid var(--border-soft); margin: 2rem 0;" />
+
+          <p style="color: var(--text-mid); margin-bottom: 1rem; font-size: 0.9rem;">
+            Want something made just for you?
+          </p>
+          <a href="contact.html" class="btn-outline-green">Request a Commission</a>
+        </div>
+
+        <!-- Error state -->
+        <div id="stateError" style="display:none;">
+          <p style="font-size: 2rem; margin-bottom: 1rem;">⚠️</p>
+          <h1 style="font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.75rem;">
+            Something went wrong
+          </h1>
+          <p id="errorMsg" style="color: var(--text-mid); margin-bottom: 1.5rem;"></p>
+          <p style="font-size: 0.88rem; color: var(--text-light);">
+            Email <a href="mailto:maddysart@faerytech.org">maddysart@faerytech.org</a> 
+            with your order confirmation and I'll get you sorted quickly.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+            Maddy's Art
+          </a>
+          <p style="margin-top:0.75rem; opacity:0.7;">Original art by Madyson Moore.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="gallery.html">Gallery &amp; Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Commissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Also find me at</h4>
+          <ul>
+            <li><a href="https://faerytech.net" target="_blank" rel="noopener">Faery Tech</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Pixels.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span class="js-year"></span> Madyson Moore &mdash; Living free in the USA 🤍
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+      /* ---- Update this URL to your deployed Shop Worker ---- */
+      const SHOP_API = 'https://faeryside-shop.moore-madyson.workers.dev';
+
+      document.addEventListener('DOMContentLoaded', async function () {
+        const params    = new URLSearchParams(window.location.search);
+        const sessionId = params.get('session_id');
+
+        function show(state) {
+          document.getElementById('stateLoading').style.display = 'none';
+          document.getElementById('stateSuccess').style.display = 'none';
+          document.getElementById('stateError').style.display   = 'none';
+          document.getElementById('state' + state).style.display = 'block';
+        }
+
+        if (!sessionId) {
+          document.getElementById('errorMsg').textContent = 'No session ID found. Did you arrive here by accident?';
+          show('Error');
+          return;
+        }
+
+        try {
+          const res  = await fetch(SHOP_API + '/download?session_id=' + encodeURIComponent(sessionId));
+          const data = await res.json();
+
+          if (!res.ok || data.error) {
+            document.getElementById('errorMsg').textContent = data.error || 'Payment could not be verified.';
+            show('Error');
+            return;
+          }
+
+          /* Wire up the download button */
+          const btn = document.getElementById('downloadBtn');
+          btn.href = SHOP_API + '/download?session_id=' + encodeURIComponent(sessionId);
+          btn.setAttribute('download', '');
+          show('Success');
+
+        } catch (err) {
+          document.getElementById('errorMsg').textContent = 'Could not reach the server. Please try refreshing, or email us.';
+          show('Error');
+        }
+      });
+    </script>
+  </body>
+</html>

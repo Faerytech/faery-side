@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maddy's Art — Original Art, Prints &amp; Commissions</title>
+    <meta name="description" content="Original paintings, photography, and digital art by Madyson Moore. Prints available. Commissions open." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+          Maddy's Art
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="gallery.html">Gallery &amp; Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Commissions</a></li>
+          <li class="nav-tech-link"><a href="https://faerytech.net">Tech Side →</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="petal-field" id="petalField"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="eyebrow">Artist &amp; Creator</p>
+          <h1>
+            Art is the
+            <em class="text-accent-sun">soul</em>
+            made
+            <em class="text-accent-green">tangible</em>
+          </h1>
+          <p>
+            Original paintings, photography, and digital work by Madyson Moore.
+            Prints available to ship anywhere. Commissions always welcome.
+          </p>
+          <div class="hero-buttons">
+            <a href="gallery.html" class="btn-sun">View Gallery</a>
+            <a href="contact.html" class="btn-outline-green">Request Commission</a>
+          </div>
+        </div>
+        <div class="hero-portrait">
+          <!-- Swap for a real portrait when ready -->
+          <img src="images/maddysart-logo.png" alt="Madyson Moore" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED WORK ===================== -->
+    <section class="featured-section">
+      <div class="featured-inner">
+        <p class="eyebrow">Featured Work</p>
+        <h2 class="section-title">Recent Pieces</h2>
+
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="paintings">Paintings</button>
+          <button class="tab-btn" data-tab="design">Design</button>
+        </div>
+
+        <!-- Paintings tab -->
+        <div class="tab-panel active" id="tab-paintings">
+          <div class="work-grid">
+            <div class="work-card">
+              <img src="images/wandapainting.png" alt="Wanda" />
+              <div class="work-card-body">
+                <p class="work-card-title">Wanda</p>
+                <p class="work-card-meta">Acrylic on canvas · 2024</p>
+              </div>
+            </div>
+            <div class="work-card">
+              <img src="images/rainbowpainting.png" alt="Rainbow" />
+              <div class="work-card-body">
+                <p class="work-card-title">Rainbow</p>
+                <p class="work-card-meta">Acrylic on canvas · 2025</p>
+              </div>
+            </div>
+            <div class="work-card">
+              <img src="images/forest.png" alt="Forest" />
+              <div class="work-card-body">
+                <p class="work-card-title">Forest</p>
+                <p class="work-card-meta">Acrylic on canvas · 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design tab -->
+        <div class="tab-panel" id="tab-design">
+          <div class="work-grid">
+            <div class="work-card">
+              <img src="images/druid.png" alt="Druid" />
+              <div class="work-card-body">
+                <p class="work-card-title">Druid</p>
+                <p class="work-card-meta">Digital illustration · 2025</p>
+              </div>
+            </div>
+            <div class="work-card">
+              <img src="images/alienplanet.png" alt="Alien Planet" />
+              <div class="work-card-body">
+                <p class="work-card-title">Alien Planet</p>
+                <p class="work-card-meta">Digital illustration · 2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2.5rem;">
+          <a href="gallery.html" class="btn-outline-green">See Full Gallery &amp; Shop</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT STRIP ===================== -->
+    <section class="about-strip">
+      <div class="about-strip-inner">
+        <div>
+          <p class="eyebrow" style="color: var(--accent-sun);">The Artist</p>
+          <h2>Art as a practice,<br /><em>not a performance</em></h2>
+          <p>
+            I'm Madyson — painter, photographer, and sometimes digital artist. My work explores
+            warmth, the natural world, and the quietly sacred things in everyday life.
+          </p>
+          <p>
+            Commissions are open. Whether you want something for your wall, a gift, or a project,
+            I'd love to make something with you.
+          </p>
+          <a href="blog.html" class="btn-sun">Read the Blog</a>
+        </div>
+        <div>
+          <img src="images/sea.png" alt="Sea — acrylic on canvas" style="border-radius: 12px; width: 100%; object-fit: cover; max-height: 360px;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ TEASER ===================== -->
+    <section style="padding: 4rem 0; text-align: center; background: var(--bg-main);">
+      <div style="max-width: 540px; margin: 0 auto; padding: 0 1.5rem;">
+        <p class="eyebrow">Just for fun</p>
+        <h2 class="section-title">What's Your Magical Archetype?</h2>
+        <p style="color: var(--text-mid); margin-bottom: 2rem;">
+          10 questions. 6 archetypes. 2 minutes. Everyone leaves with something.
+        </p>
+        <a href="quiz.html" class="btn-sun">Take the Quiz ✦</a>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+            Maddy's Art
+          </a>
+          <p style="margin-top: 0.75rem;">
+            Original art by Madyson Moore.<br />
+            Commissions open. Prints ship anywhere.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="gallery.html">Gallery &amp; Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Commissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Also find me at</h4>
+          <ul>
+            <li><a href="https://faerytech.net" target="_blank" rel="noopener">Faery Tech</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Pixels.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span class="js-year"></span> Madyson Moore &mdash; Living free in the USA 🤍
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

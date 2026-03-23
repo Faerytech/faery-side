@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog | Maddy's Art</title>
+    <meta name="description" content="Travel journal, poetry, theology, recipes, and nature writing by Madyson Moore." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+          Maddy's Art
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery &amp; Shop</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="contact.html">Commissions</a></li>
+          <li class="nav-tech-link"><a href="https://faerytech.net">Tech Side →</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <div class="page-header">
+      <p class="eyebrow">Words &amp; Wandering</p>
+      <h1>Blog</h1>
+      <p>Travel, poetry, theology, recipes, and whatever else is on my mind.</p>
+    </div>
+
+    <!-- ===================== JOURNEY MAP ===================== -->
+    <section class="blog-map-section">
+      <div class="blog-map-inner">
+        <p class="eyebrow">The Road</p>
+        <h2 class="section-title">The Journey West</h2>
+        <p class="blog-map-sub">Hattiesburg, MS → Humboldt County, CA — March 2026</p>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot visited"></span> Visited</span>
+          <span class="legend-item"><span class="legend-dot current"></span> Here now</span>
+          <span class="legend-item"><span class="legend-dot upcoming"></span> Coming up</span>
+        </div>
+
+        <div id="journeyMap"></div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOG POSTS ===================== -->
+    <section class="blog-posts-section">
+      <div class="blog-posts-inner">
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="travel">Travel</button>
+          <button class="filter-btn" data-filter="poetry">Poetry</button>
+          <button class="filter-btn" data-filter="theology">Theology</button>
+          <button class="filter-btn" data-filter="cooking">Cooking</button>
+          <button class="filter-btn" data-filter="nature">Nature</button>
+        </div>
+
+        <!-- Posts rendered here by JS -->
+        <div id="blogPostsGrid" class="blog-grid"></div>
+
+        <!-- Shown when a category has no posts yet -->
+        <div id="blogEmpty" class="blog-empty" style="display:none;">
+          <p>Nothing here yet — check back soon.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+            Maddy's Art
+          </a>
+          <p style="margin-top:0.75rem; opacity:0.7;">Original art by Madyson Moore.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="gallery.html">Gallery &amp; Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Commissions</a></li>
+            <li><a href="quiz.html">Quiz ✦</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Also find me at</h4>
+          <ul>
+            <li><a href="https://faerytech.net" target="_blank" rel="noopener">Faery Tech</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Pixels.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span class="js-year"></span> Madyson Moore &mdash; Living free in the USA 🤍
+      </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

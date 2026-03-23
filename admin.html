@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Maddy's Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ---- Update this to your CMS Worker URL once deployed ---- */
+    /* See SETUP.md for instructions */
+
+    :root {
+      --green:  #4a7c59;
+      --sun:    #f5c842;
+      --bg:     #faf8f3;
+      --card:   #ffffff;
+      --border: rgba(0,0,0,0.09);
+      --mid:    #555;
+      --light:  #888;
+      --dark:   #2b2b2b;
+      --red:    #c0392b;
+      --radius: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Lato', sans-serif;
+      color: var(--dark);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    a { color: var(--green); }
+
+    /* ---- Login screen ---- */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .login-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+
+    .login-box h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    .login-box p  { color: var(--light); font-size: 0.88rem; margin-bottom: 1.75rem; }
+
+    /* ---- App shell ---- */
+    #app { display: none; }
+
+    .admin-header {
+      background: #2b3a2e;
+      color: #f0ede6;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-header h1 { font-size: 1.1rem; color: var(--sun); }
+
+    .admin-header nav { display: flex; gap: 0.5rem; }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(240,237,230,0.7);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--sun);
+      border-color: var(--sun);
+      color: #2b3a2e;
+    }
+
+    .admin-body { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ---- Forms ---- */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .form-card h2 { font-size: 1.15rem; margin-bottom: 1.25rem; }
+
+    .field { margin-bottom: 1rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--green); }
+
+    .field textarea { resize: vertical; min-height: 120px; }
+    .field textarea.tall { min-height: 260px; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--light);
+      margin-top: 0.3rem;
+    }
+
+    /* ---- Buttons ---- */
+    .btn {
+      display: inline-block;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: #3a6248; }
+
+    .btn-sun { background: var(--sun); color: #2b3a2e; }
+    .btn-sun:hover { background: #e8b800; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--mid);
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+    .btn-danger { background: transparent; border: 1.5px solid var(--red); color: var(--red); }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+
+    .btn-sm { padding: 0.35rem 0.85rem; font-size: 0.78rem; }
+
+    .btn-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 1.25rem; }
+
+    /* ---- Status message ---- */
+    .status-msg {
+      padding: 0.75rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+      margin-top: 1rem;
+    }
+    .status-msg.success { background: #e8f5e2; color: var(--green); }
+    .status-msg.error   { background: #fce8e8; color: var(--red);   }
+
+    /* ---- Post list ---- */
+    .post-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .post-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .post-item-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .post-item-info .meta {
+      font-size: 0.78rem;
+      color: var(--light);
+    }
+
+    .post-item-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+
+    .cat-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.15rem 0.55rem;
+      border-radius: 50px;
+      margin-left: 0.5rem;
+    }
+
+    .cat-travel   { background: #dceef7; color: #2a6a8a; }
+    .cat-poetry   { background: #f0e6ff; color: #6a2a8a; }
+    .cat-theology { background: #fff3e0; color: #8a5a00; }
+    .cat-cooking  { background: #ffe8e8; color: #8a2a2a; }
+    .cat-nature   { background: #e8f5e2; color: #2a6a3a; }
+
+    /* ---- Stops table ---- */
+    .stops-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stops-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      padding: 0.5rem 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .stops-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .stops-table tr:last-child td { border-bottom: none; }
+
+    .status-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin-right: 0.4rem;
+    }
+    .dot-visited  { background: var(--green); }
+    .dot-current  { background: var(--sun); }
+    .dot-upcoming { background: #ccc; border: 1.5px solid #999; }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .section-title-row h2 { font-size: 1.15rem; }
+
+    /* ---- Loading ---- */
+    .loading {
+      text-align: center;
+      color: var(--light);
+      padding: 2rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .field-row { grid-template-columns: 1fr; }
+      .admin-header { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h1>Maddy's Art</h1>
+    <p>Admin panel — enter your password to continue.</p>
+    <div class="field">
+      <label for="passwordInput">Password</label>
+      <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="current-password" />
+    </div>
+    <div class="btn-row" style="justify-content:center; margin-top:0.75rem;">
+      <button class="btn btn-sun" id="loginBtn" style="width:100%;">Sign In</button>
+    </div>
+    <div class="status-msg" id="loginError">Wrong password.</div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app">
+
+  <header class="admin-header">
+    <h1>✦ Maddy's Art — Admin</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="posts">Blog Posts</button>
+      <button class="tab-btn" data-tab="map">Journey Map</button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="border-color:rgba(255,255,255,0.2); color:rgba(240,237,230,0.6); margin-left:1rem;">Log out</button>
+    </nav>
+  </header>
+
+  <div class="admin-body">
+
+    <!-- ================== POSTS PANEL ================== -->
+    <div class="panel active" id="panel-posts">
+
+      <!-- New / Edit post form -->
+      <div class="form-card">
+        <h2 id="postFormTitle">New Blog Post</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Title *</label>
+            <input type="text" id="postTitle" placeholder="Post title" />
+          </div>
+          <div class="field">
+            <label>Date *</label>
+            <input type="date" id="postDate" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Category *</label>
+            <select id="postCategory">
+              <option value="travel">Travel</option>
+              <option value="poetry">Poetry</option>
+              <option value="theology">Theology</option>
+              <option value="cooking">Cooking</option>
+              <option value="nature">Nature</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Image URL <span style="font-weight:400; text-transform:none;">(optional)</span></label>
+            <input type="url" id="postImage" placeholder="https://..." />
+            <p class="field-hint">Leave blank to use the category emoji instead.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Excerpt * <span style="font-weight:400; text-transform:none;">— shown on the card (1–3 sentences)</span></label>
+          <textarea id="postExcerpt" rows="3" placeholder="A short teaser for the post..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Full Post *</label>
+          <textarea id="postContent" class="tall" placeholder="Write your full post here. You can use basic HTML:&#10;&lt;p&gt;Paragraph&lt;/p&gt;&#10;&lt;p&gt;Another paragraph&lt;/p&gt;&#10;&#10;For poetry, wrap each stanza like:&#10;&lt;div class=&quot;poem-stanza&quot;&gt;&#10;  &lt;span class=&quot;poem-line&quot;&gt;Line one&lt;/span&gt;&#10;  &lt;span class=&quot;poem-line&quot;&gt;Line two&lt;/span&gt;&#10;&lt;/div&gt;"></textarea>
+        </div>
+
+        <input type="hidden" id="postId" />
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="savePostBtn">Save Post</button>
+          <button class="btn btn-outline" id="clearPostBtn">Clear</button>
+          <div class="status-msg" id="postStatus"></div>
+        </div>
+      </div>
+
+      <!-- Post list -->
+      <div class="section-title-row">
+        <h2>All Posts</h2>
+      </div>
+      <div id="postList" class="post-list">
+        <div class="loading">Loading posts...</div>
+      </div>
+
+    </div>
+
+    <!-- ================== MAP PANEL ================== -->
+    <div class="panel" id="panel-map">
+
+      <!-- Add stop form -->
+      <div class="form-card">
+        <h2 id="stopFormTitle">Add Map Stop</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Location Name *</label>
+            <input type="text" id="stopName" placeholder="e.g. New Orleans, LA" />
+          </div>
+          <div class="field">
+            <label>Status *</label>
+            <select id="stopStatus">
+              <option value="upcoming">Upcoming</option>
+              <option value="current">Here now</option>
+              <option value="visited">Visited</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Latitude *</label>
+            <input type="number" id="stopLat" placeholder="e.g. 29.9511" step="any" />
+            <p class="field-hint">Look up on <a href="https://maps.google.com" target="_blank">Google Maps</a> — right-click a location → copy coordinates.</p>
+          </div>
+          <div class="field">
+            <label>Longitude *</label>
+            <input type="number" id="stopLng" placeholder="e.g. -90.0715" step="any" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Date <span style="font-weight:400; text-transform:none;">(optional)</span></label>
+            <input type="text" id="stopDate" placeholder="e.g. March 25, 2026" />
+          </div>
+          <div class="field">
+            <label>Note <span style="font-weight:400; text-transform:none;">(shown in popup)</span></label>
+            <input type="text" id="stopNote" placeholder="A short note about this stop..." />
+          </div>
+        </div>
+
+        <input type="hidden" id="stopId" />
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveStopBtn">Save Stop</button>
+          <button class="btn btn-outline" id="clearStopBtn">Clear</button>
+          <div class="status-msg" id="stopStatus"></div>
+        </div>
+      </div>
+
+      <!-- Stops list -->
+      <div class="section-title-row">
+        <h2>All Stops</h2>
+        <p style="font-size:0.82rem; color:var(--light);">Drag to reorder — order on map follows list order</p>
+      </div>
+
+      <div class="form-card" style="padding:0; overflow:hidden;">
+        <table class="stops-table" id="stopsTable">
+          <thead>
+            <tr>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="stopsTbody">
+            <tr><td colspan="5" class="loading">Loading stops...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div><!-- /admin-body -->
+</div><!-- /app -->
+
+<script>
+/* ============================================================
+   UPDATE THIS URL to your deployed CMS Worker URL
+   ============================================================ */
+const API = 'https://faeryside-cms.moore-madyson.workers.dev';
+
+/* ---- State ---- */
+let password = '';
+let allPosts  = [];
+let allStops  = [];
+
+/* ---- DOM refs ---- */
+const loginScreen = document.getElementById('loginScreen');
+const app         = document.getElementById('app');
+const loginError  = document.getElementById('loginError');
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+document.getElementById('loginBtn').addEventListener('click', tryLogin);
+document.getElementById('passwordInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryLogin();
+});
+
+async function tryLogin() {
+  const pw = document.getElementById('passwordInput').value.trim();
+  if (!pw) return;
+
+  /* Test auth by attempting a write (POST with empty test) */
+  /* We'll just try fetching posts — if password is wrong we'll know on first save */
+  /* For simplicity, store password and verify on first API call */
+  password = pw;
+  loginScreen.style.display = 'none';
+  app.style.display = 'block';
+  await Promise.all([loadPosts(), loadStops()]);
+}
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  password = '';
+  loginScreen.style.display = 'flex';
+  app.style.display = 'none';
+  document.getElementById('passwordInput').value = '';
+});
+
+/* ============================================================
+   TABS
+   ============================================================ */
+document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============================================================
+   API HELPERS
+   ============================================================ */
+async function apiGet(path) {
+  const res = await fetch(API + path);
+  return res.json();
+}
+
+async function apiPost(path, data) {
+  const res = await fetch(API + path, {
+    method: 'POST',
+    headers: {
+      'Content-Type':     'application/json',
+      'X-Admin-Password': password,
+    },
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+async function apiDelete(path) {
+  const res = await fetch(API + path, {
+    method: 'DELETE',
+    headers: { 'X-Admin-Password': password },
+  });
+  return res.json();
+}
+
+function showStatus(elId, message, isError = false) {
+  const el = document.getElementById(elId);
+  el.textContent = message;
+  el.className = 'status-msg ' + (isError ? 'error' : 'success');
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3500);
+}
+
+/* ============================================================
+   BLOG POSTS
+   ============================================================ */
+async function loadPosts() {
+  allPosts = await apiGet('/api/posts');
+  renderPostList();
+}
+
+function renderPostList() {
+  const list = document.getElementById('postList');
+  if (!allPosts.length) {
+    list.innerHTML = '<p style="color:var(--light); padding:1rem 0; font-style:italic;">No posts yet. Write your first one above!</p>';
+    return;
+  }
+
+  list.innerHTML = allPosts.map(p => `
+    <div class="post-item">
+      <div class="post-item-info">
+        <h3>${p.title} <span class="cat-badge cat-${p.category}">${p.category}</span></h3>
+        <p class="meta">${p.date}</p>
+      </div>
+      <div class="post-item-actions">
+        <button class="btn btn-outline btn-sm" onclick="editPost('${p.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('savePostBtn').addEventListener('click', async () => {
+  const title    = document.getElementById('postTitle').value.trim();
+  const date     = document.getElementById('postDate').value;
+  const category = document.getElementById('postCategory').value;
+  const excerpt  = document.getElementById('postExcerpt').value.trim();
+  const content  = document.getElementById('postContent').value.trim();
+  const image    = document.getElementById('postImage').value.trim();
+  const id       = document.getElementById('postId').value;
+
+  if (!title || !date || !excerpt || !content) {
+    showStatus('postStatus', 'Please fill in all required fields.', true);
+    return;
+  }
+
+  /* Category emoji map */
+  const emojis = { travel: '🛣️', poetry: '🌿', theology: '✨', cooking: '🍳', nature: '🌲' };
+
+  const post = {
+    id:       id || null,
+    title,
+    date:     formatDate(date),
+    category,
+    image:    image || null,
+    emoji:    emojis[category],
+    excerpt,
+    content,
+  };
+
+  const result = await apiPost('/api/posts', post);
+  if (result.error) {
+    showStatus('postStatus', 'Error: ' + result.error + ' — check your password.', true);
+    return;
+  }
+
+  showStatus('postStatus', id ? 'Post updated!' : 'Post saved!');
+  clearPostForm();
+  await loadPosts();
+});
+
+function editPost(id) {
+  const post = allPosts.find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('postFormTitle').textContent = 'Edit Post';
+  document.getElementById('postId').value       = post.id;
+  document.getElementById('postTitle').value    = post.title;
+  document.getElementById('postDate').value     = isoDate(post.date);
+  document.getElementById('postCategory').value = post.category;
+  document.getElementById('postImage').value    = post.image || '';
+  document.getElementById('postExcerpt').value  = post.excerpt;
+  document.getElementById('postContent').value  = post.content;
+  document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deletePost(id) {
+  if (!confirm('Delete this post? This cannot be undone.')) return;
+  await apiDelete('/api/posts/' + id);
+  await loadPosts();
+}
+
+document.getElementById('clearPostBtn').addEventListener('click', clearPostForm);
+
+function clearPostForm() {
+  document.getElementById('postFormTitle').textContent = 'New Blog Post';
+  document.getElementById('postId').value       = '';
+  document.getElementById('postTitle').value    = '';
+  document.getElementById('postDate').value     = '';
+  document.getElementById('postCategory').value = 'travel';
+  document.getElementById('postImage').value    = '';
+  document.getElementById('postExcerpt').value  = '';
+  document.getElementById('postContent').value  = '';
+}
+
+/* ============================================================
+   MAP STOPS
+   ============================================================ */
+async function loadStops() {
+  allStops = await apiGet('/api/stops');
+  renderStopsTable();
+}
+
+function renderStopsTable() {
+  const tbody = document.getElementById('stopsTbody');
+  if (!allStops.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--light); padding:1rem; font-style:italic;">No stops yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = allStops.map((s, i) => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td>
+        <span class="status-dot dot-${s.status}"></span>
+        ${s.status}
+      </td>
+      <td>${s.date || '—'}</td>
+      <td style="color:var(--mid); font-size:0.85rem;">${s.note || '—'}</td>
+      <td>
+        <div style="display:flex; gap:0.4rem;">
+          <button class="btn btn-outline btn-sm" onclick="editStop(${i})">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteStop(${i})">✕</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+document.getElementById('saveStopBtn').addEventListener('click', async () => {
+  const name   = document.getElementById('stopName').value.trim();
+  const lat    = parseFloat(document.getElementById('stopLat').value);
+  const lng    = parseFloat(document.getElementById('stopLng').value);
+  const status = document.getElementById('stopStatus').value;
+  const date   = document.getElementById('stopDate').value.trim();
+  const note   = document.getElementById('stopNote').value.trim();
+  const idx    = document.getElementById('stopId').value;
+
+  if (!name || isNaN(lat) || isNaN(lng)) {
+    showStatus('stopStatus', 'Name, latitude, and longitude are required.', true);
+    return;
+  }
+
+  const stop = {
+    id:   name.toLowerCase().replace(/[^a-z0-9]/g, '_'),
+    name, lat, lng, status,
+    date: date || null,
+    note: note || null,
+    post_id: null,
+  };
+
+  if (idx !== '') {
+    allStops[parseInt(idx)] = stop;
+  } else {
+    allStops.push(stop);
+  }
+
+  const result = await apiPost('/api/stops', allStops);
+  if (result.error) {
+    showStatus('stopStatus', 'Error: ' + result.error + ' — check your password.', true);
+    return;
+  }
+
+  showStatus('stopStatus', 'Stop saved!');
+  clearStopForm();
+  renderStopsTable();
+});
+
+function editStop(i) {
+  const s = allStops[i];
+  document.getElementById('stopFormTitle').textContent = 'Edit Stop';
+  document.getElementById('stopId').value     = String(i);
+  document.getElementById('stopName').value   = s.name;
+  document.getElementById('stopLat').value    = s.lat;
+  document.getElementById('stopLng').value    = s.lng;
+  document.getElementById('stopStatus').value = s.status;
+  document.getElementById('stopDate').value   = s.date || '';
+  document.getElementById('stopNote').value   = s.note || '';
+  document.getElementById('panel-map').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deleteStop(i) {
+  if (!confirm('Remove this stop?')) return;
+  allStops.splice(i, 1);
+  await apiPost('/api/stops', allStops);
+  renderStopsTable();
+}
+
+document.getElementById('clearStopBtn').addEventListener('click', clearStopForm);
+
+function clearStopForm() {
+  document.getElementById('stopFormTitle').textContent = 'Add Map Stop';
+  document.getElementById('stopId').value     = '';
+  document.getElementById('stopName').value   = '';
+  document.getElementById('stopLat').value    = '';
+  document.getElementById('stopLng').value    = '';
+  document.getElementById('stopStatus').value = 'upcoming';
+  document.getElementById('stopDate').value   = '';
+  document.getElementById('stopNote').value   = '';
+}
+
+/* ============================================================
+   DATE HELPERS
+   ============================================================ */
+function formatDate(isoStr) {
+  if (!isoStr) return '';
+  const d = new Date(isoStr + 'T12:00:00');
+  return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function isoDate(displayDate) {
+  /* Try to reverse-parse a display date for the input field */
+  try {
+    const d = new Date(displayDate);
+    if (isNaN(d)) return '';
+    return d.toISOString().split('T')[0];
+  } catch { return ''; }
+}
+</script>
+</body>
+</html>

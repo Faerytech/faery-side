@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery &amp; Shop | Maddy's Art</title>
+    <meta name="description" content="Browse and buy original paintings, photography, and digital art by Madyson Moore. Prints available, commissions open." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+          Maddy's Art
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html" class="active">Gallery &amp; Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Commissions</a></li>
+          <li class="nav-tech-link"><a href="https://faerytech.net">Tech Side →</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <div class="page-header">
+      <p class="eyebrow">Browse &amp; Buy</p>
+      <h1>Gallery &amp; Shop</h1>
+      <p>Click any piece to view it full size and order a print.</p>
+    </div>
+
+    <!-- ===================== GALLERY ===================== -->
+    <section class="gallery-page">
+      <div class="gallery-inner">
+
+        <div class="shipping-banner">
+          <strong>Prints ship anywhere in the USA</strong> — archival paper, standard frame sizes, made to order.
+          Allow 5–7 days production + 3–7 days shipping. Click any piece, then "Buy as Print" and I'll follow up within 24 hours.
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="traditional">Traditional Media</button>
+          <button class="filter-btn" data-filter="digital">Digital Media</button>
+          <button class="filter-btn" data-filter="photography">Photography</button>
+        </div>
+
+        <div class="gallery-grid">
+
+          <!-- TRADITIONAL MEDIA -->
+          <div class="gallery-item" data-category="traditional" data-art-id="wanda">
+            <img src="images/wandapainting.png" alt="Wanda" />
+            <div class="gallery-overlay"><h3>Wanda</h3><p>Acrylic · 2024</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="rainbow">
+            <img src="images/rainbowpainting.png" alt="Rainbow" />
+            <div class="gallery-overlay"><h3>Rainbow</h3><p>Pastels · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="sea">
+            <img src="images/sea.png" alt="Sea" />
+            <div class="gallery-overlay"><h3>Sea</h3><p>Acrylic · 2024</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="trees">
+            <img src="images/tree_painting.png" alt="Tree Study" />
+            <div class="gallery-overlay"><h3>Tree Study</h3><p>Watercolor · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="forest">
+            <img src="images/forest.png" alt="Forest" />
+            <div class="gallery-overlay"><h3>Forest</h3><p>Acrylic · 2024</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="dreamer">
+            <img src="images/fantasypainting.png" alt="Green Reverie" />
+            <div class="gallery-overlay"><h3>Green Reverie</h3><p>Marker pen · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="alienplanet">
+            <img src="images/alienplanet.png" alt="Alien Planet" />
+            <div class="gallery-overlay"><h3>Alien Planet</h3><p>Marker · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="fairy">
+            <img src="images/fairy.png" alt="Night Fairy" />
+            <div class="gallery-overlay"><h3>Night Fairy</h3><p>Colored pencil · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="meadowsweet">
+            <img src="images/meadowsweet.png" alt="Meadowsweet" />
+            <div class="gallery-overlay"><h3>Meadowsweet</h3><p>Colored pencil · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="turtlehome">
+            <img src="images/turtlehome.png" alt="The Little House" />
+            <div class="gallery-overlay"><h3>The Little House</h3><p>Watercolor &amp; colored pencil · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="turtlecamp">
+            <img src="images/turtlecamp.png" alt="Turtle Camp" />
+            <div class="gallery-overlay"><h3>Turtle Camp</h3><p>Watercolor &amp; colored pencil · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="flowerpicking">
+            <img src="images/flowerpicking.png" alt="Flower Picking" />
+            <div class="gallery-overlay"><h3>Flower Picking</h3><p>Watercolor · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="girlinthewoods">
+            <img src="images/girlinthewoods.png" alt="Into the Forest" />
+            <div class="gallery-overlay"><h3>Into the Forest</h3><p>Colored pencil · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="camping">
+            <img src="images/camping.png" alt="Campfire" />
+            <div class="gallery-overlay"><h3>Campfire</h3><p>Marker · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="tree">
+            <img src="images/tree.png" alt="The Old Oak" />
+            <div class="gallery-overlay"><h3>The Old Oak</h3><p>Watercolor · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="maid">
+            <img src="images/maid.png" alt="The Maid" />
+            <div class="gallery-overlay"><h3>The Maid</h3><p>Colored pencil · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="magdalenefull">
+            <img src="images/magdalenefull.png" alt="Magdalene Full" />
+            <div class="gallery-overlay"><h3>Magdalene Full</h3><p>Watercolor · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="traditional" data-art-id="magdalene">
+            <img src="images/magdalene.png" alt="Magdalene" />
+            <div class="gallery-overlay"><h3>Magdalene</h3><p>Colored pencil · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <!-- DIGITAL MEDIA -->
+          <div class="gallery-item" data-category="digital" data-art-id="windandfire">
+            <img src="images/windandfire.png" alt="Wind &amp; Fire" />
+            <div class="gallery-overlay"><h3>Wind &amp; Fire</h3><p>Digital illustration · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="digital" data-art-id="druid">
+            <img src="images/druid.png" alt="Druid" />
+            <div class="gallery-overlay"><h3>Druid</h3><p>Digital illustration · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="digital" data-art-id="cosmic">
+            <img src="images/cosmic.png" alt="Cosmic" />
+            <div class="gallery-overlay"><h3>Cosmic</h3><p>Digital illustration · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="digital" data-art-id="evan">
+            <img src="images/Evan.jpg" alt="Evan" />
+            <div class="gallery-overlay"><h3>Evan</h3><p>Digital illustration · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="digital" data-art-id="portrait">
+            <img src="images/portrait.png" alt="Green Eye" />
+            <div class="gallery-overlay"><h3>Green Eye</h3><p>Digital illustration · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <!-- PHOTOGRAPHY -->
+          <div class="gallery-item" data-category="photography" data-art-id="photo_doublerainbow">
+            <img src="images/photo_doublerainbow.png" alt="Double Rainbow" />
+            <div class="gallery-overlay"><h3>Double Rainbow</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_tree">
+            <img src="images/photo_tree.png" alt="Looking Up" />
+            <div class="gallery-overlay"><h3>Looking Up</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_winterpath">
+            <img src="images/photo_winterpath.png" alt="Winter Path" />
+            <div class="gallery-overlay"><h3>Winter Path</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_winter">
+            <img src="images/photo_winter.png" alt="Winter Farm" />
+            <div class="gallery-overlay"><h3>Winter Farm</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_city">
+            <img src="images/photo_city.png" alt="Houston" />
+            <div class="gallery-overlay"><h3>Houston</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_highway">
+            <img src="images/photo_highway.png" alt="Sunset Highway" />
+            <div class="gallery-overlay"><h3>Sunset Highway</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_park">
+            <img src="images/photo_park.png" alt="Autumn Park" />
+            <div class="gallery-overlay"><h3>Autumn Park</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_rainbowtown">
+            <img src="images/photo_rainbowtown.png" alt="Rainbow Town" />
+            <div class="gallery-overlay"><h3>Rainbow Town</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+          <div class="gallery-item" data-category="photography" data-art-id="photo_sunsetbarn">
+            <img src="images/photo_sunsetbarn.png" alt="Sunset Barn" />
+            <div class="gallery-overlay"><h3>Sunset Barn</h3><p>Photography · 2025</p><span class="overlay-hint">Click to view &amp; buy →</span></div>
+          </div>
+
+        </div>
+        <!-- END gallery grid -->
+
+        <div style="text-align:center; margin-top:3rem;">
+          <p style="color:var(--text-light); margin-bottom:1rem;">Want something made just for you?</p>
+          <a href="contact.html" class="btn-sun">Request a Commission</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== LIGHTBOX ===================== -->
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous piece">‹</button>
+    <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next piece">›</button>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork detail">
+      <div class="lightbox-inner">
+        <div class="lightbox-img-wrap">
+          <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+        </div>
+        <div class="lightbox-info">
+          <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+          <p class="eyebrow" id="lightboxMeta"></p>
+          <h3 class="lightbox-title" id="lightboxTitle"></h3>
+          <div class="lightbox-sizes" id="lightboxSizes"></div>
+          <p class="lightbox-price" id="lightboxPrice"></p>
+          <a href="#" class="btn-sun lightbox-buy" id="lightboxBuy">Buy as Print →</a>
+          <a href="contact.html" class="btn-outline-green lightbox-commission">Custom Commission →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="images/maddysart-logo.png" alt="Maddy's Art logo" />
+            Maddy's Art
+          </a>
+          <p style="margin-top:0.75rem; opacity:0.7;">Original art by Madyson Moore.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery &amp; Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Commissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Also find me at</h4>
+          <ul>
+            <li><a href="https://faerytech.net" target="_blank" rel="noopener">Faery Tech</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Pixels.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span class="js-year"></span> Madyson Moore &mdash; Living free in the USA 🤍
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
